@@ -12,16 +12,28 @@ class FeatureSelectionProblem(Problem):
 
     A candidate solution is a vector of length `n_features`. It is mapped to a feature
     subset by thresholding: feature `j` is selected when `x[j] > threshold`.
-    The fitness of a subset is a weighted sum of the KNN classification error rate on the
-    test set and the fraction of the selected features:
+    Two criteria are computed for every subset: the KNN classification error rate on the test
+    set and the fraction of the selected features. The problem supports both the single-objective
+    and the multi-objective setting, selected by `n_objs`:
 
-    ```
-    fitness = alpha * error_rate + (1 - alpha) * num_selected_features / n_features
-    ```
+    - `n_objs=1` (single-objective): the two criteria are scalarized into one weighted sum, and
+      the problem is minimized:
 
-    The problem is minimized. `alpha` is the weight of the error rate and defaults to 0.9,
-    so that the classification error dominates the fitness while the feature number acts as
-    a tie-breaker for subsets with a similar error rate.
+      ```
+      fitness = alpha * error_rate + (1 - alpha) * num_selected_features / n_features
+      ```
+
+      `alpha` is the weight of the error rate and defaults to 0.9, so that the classification
+      error dominates the fitness while the feature number acts as a tie-breaker for subsets
+      with a similar error rate.
+    - `n_objs=2` (multi-objective): the two criteria are returned as two independent objectives
+      of shape `(pop_size, 2)` and are minimized simultaneously:
+
+      ```
+      fitness = [error_rate, num_selected_features / n_features]
+      ```
+
+      `alpha` is unused in this setting, as no scalarization is applied.
 
     The KNN evaluation is fully tensorized: the pairwise distances between the
     `pop_size * n_test` query points and the `n_train` training points of all
@@ -40,13 +52,18 @@ class FeatureSelectionProblem(Problem):
         selected when `x[j] > threshold`. Defaults to 0.5, which pairs with a search space of `[0, 1]`.
     :param alpha: The weight of the classification error rate, in `[0, 1]`. The fraction of selected
         features is weighted by `1 - alpha`. Defaults to 0.9, i.e., the error rate dominates the fitness.
+        Only used when `n_objs=1`.
+    :param n_objs: The number of objectives, either 1 (single-objective) or 2 (multi-objective). It must
+        match the objective number expected by the algorithm (e.g., `n_objs` of the multi-objective
+        algorithms) and the length of the `opt_direction` given to the workflow. Defaults to 1.
     :param device: The device to place the data on. Defaults to None, which uses the default device.
 
     ## Notice
     - The data are cast to `torch.get_default_dtype()` (normally `float32`), which keeps the batched
       evaluation fast on GPU and compatible with the MPS backend.
-    - The fitness is minimized. An empty feature subset cannot discriminate samples and is assigned
-      the worst possible error rate of 1.0, i.e., a fitness of `alpha`.
+    - The fitness is minimized in both settings. An empty feature subset cannot discriminate samples
+      and is assigned the worst possible error rate of 1.0, i.e., a fitness of `alpha` when `n_objs=1`
+      and an error objective of 1.0 when `n_objs=2`.
     - The labels are remapped to consecutive class indices according to their sorted unique values,
       the original values are kept in `self.classes`.
     - Recommended search space for feature selection algorithms: `lb = torch.zeros(n_features)`,
@@ -62,6 +79,7 @@ class FeatureSelectionProblem(Problem):
         k: int = 1,
         threshold: float = 0.5,
         alpha: float = 0.9,
+        n_objs: int = 1,
         device: torch.device | None = None,
     ):
         """Initialize the `FeatureSelectionProblem`.
@@ -73,6 +91,9 @@ class FeatureSelectionProblem(Problem):
         :param k: The number of nearest neighbors. Defaults to 1.
         :param threshold: The threshold used to binarize a candidate solution. Defaults to 0.5.
         :param alpha: The weight of the classification error rate, in `[0, 1]`. Defaults to 0.9.
+            Only used when `n_objs=1`.
+        :param n_objs: The number of objectives, either 1 (single-objective) or 2 (multi-objective).
+            Defaults to 1.
         :param device: The device to place the data on. Defaults to None, which uses the default device.
 
         :raises AssertionError: If the shapes of the given data are inconsistent or the parameters are invalid.
@@ -93,6 +114,7 @@ class FeatureSelectionProblem(Problem):
         assert k >= 1, "k must be at least 1"
         assert k <= X_train.shape[0], "k must not exceed the number of training samples"
         assert 0.0 <= alpha <= 1.0, "alpha must be within [0, 1]"
+        assert n_objs in (1, 2), "n_objs must be 1 (single-objective) or 2 (multi-objective)"
 
         # remap the labels to consecutive class indices shared by the training and the test set
         classes, inverse = torch.unique(torch.cat([y_train, y_test]), return_inverse=True)
@@ -107,14 +129,20 @@ class FeatureSelectionProblem(Problem):
         self.k = int(k)
         self.threshold = float(threshold)
         self.alpha = float(alpha)
+        self.n_objs = int(n_objs)
         self.device = device
 
     def evaluate(self, pop: torch.Tensor) -> torch.Tensor:
-        """Evaluate the KNN classification error rate of the feature subsets encoded by the population.
+        """Evaluate the feature subsets encoded by the population.
+
+        In the single-objective setting (`n_objs=1`) the weighted sum of the classification error
+        rate and the feature ratio is returned, in the multi-objective setting (`n_objs=2`) the two
+        criteria are returned as two independent objectives.
 
         :param pop: The population of shape `(pop_size, n_features)`.
 
-        :return: The fitness of the population of shape `(pop_size,)`, the lower the better.
+        :return: The fitness of the population, of shape `(pop_size,)` when `n_objs=1` or of shape
+            `(pop_size, 2)` when `n_objs=2`. Every objective is minimized.
         """
         assert pop.ndim == 2 and pop.shape[1] == self.n_features, (
             f"Expect the population to have shape (pop_size, {self.n_features}), got {tuple(pop.shape)}"
@@ -142,4 +170,10 @@ class FeatureSelectionProblem(Problem):
         error = (prediction != self.y_test).to(dtype=self.X_train.dtype).mean(dim=1)
         # an empty feature subset cannot discriminate samples, treat it as the worst case
         error = torch.where(num_selected == 0, torch.ones_like(error), error)
-        return self.alpha * error + (1.0 - self.alpha) * num_selected / self.n_features
+        feature_ratio = num_selected / self.n_features
+
+        if self.n_objs == 1:
+            # single-objective: scalarize the error rate and the feature ratio into one weighted sum
+            return self.alpha * error + (1.0 - self.alpha) * feature_ratio
+        # multi-objective: report the error rate and the feature ratio as two independent objectives
+        return torch.stack([error, feature_ratio], dim=-1)
