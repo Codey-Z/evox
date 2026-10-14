@@ -1,1 +1,1 @@
-__all__ = ["neuroevolution", "numerical", "hpo_wrapper"]
+__all__ = ["feature_selection", "neuroevolution", "numerical", "hpo_wrapper"]
