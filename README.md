@@ -104,9 +104,11 @@ Evolution takes different forms across the EvoX ecosystem. Model weights, contro
 
 ### Physical AI
 
-**Evolve the behavior.** Inherit control policies and vary their parameters.
+**Evolve the behavior.** Evaluate candidate control policies in parallel simulated environments, retain successful behaviors, and refine them through evolutionary search.
 
-[EvoRL](https://github.com/EMI-Group/evorl) · Evolutionary reinforcement learning
+[EvoX Physics](https://github.com/EMI-Group/evox-physics) · Physics simulation with EvoX Compiler–powered neuroevolution and policy learning
+
+[EvoRL](https://github.com/EMI-Group/evorl) · Evolutionary reinforcement learning on JAX
 
 <p align="center">
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/source/_static/readme-physical.png"><img src="docs/source/_static/readme-physical.gif" width="560" alt="Control policies are compared on the same robot and course; a stable policy is retained and copied, with one control parameter changed per variant."></picture>
@@ -217,6 +219,8 @@ print("Pareto-front fitness shape:", monitor.get_pf_fitness().shape)
 
 Continue with the [tutorials](https://evox.readthedocs.io/en/latest/tutorial/index.html), [neuroevolution examples](docs/source/examples/brax.ipynb), or [hyperparameter optimization](docs/source/examples/hpo.ipynb).
 
+For control-policy learning in simulated physical worlds, follow the [EvoX Physics quickstart](https://github.com/EMI-Group/evox-physics/blob/main/docs/quickstart.md). EvoX Physics is a separate ecosystem project with its own API and installation requirements.
+
 ## Libraries, benchmarks, and tooling
 
 Algorithm libraries propose candidates. Benchmarks and simulation environments provide evaluation feedback. Workflows organize iteration, while tensorization and compiler tools support execution at scale. Together, these components provide infrastructure for exploration and validation:
@@ -235,9 +239,9 @@ Neural architecture search, multi-objective robot control, and numerical optimiz
 
 ### Learning and simulation
 
-Evolutionary reinforcement learning, batched policy evaluation, and integration with environments such as Brax and MuJoCo Playground.
+EvoX Physics connects physical simulation, batched policy evaluation, and a shared workflow for training, checkpointing, evaluation, and replay. EvoRL and EvoX neuroevolution provide additional learning workflows and integrations with environments such as Brax and MuJoCo Playground.
 
-[EvoRL](https://github.com/EMI-Group/evorl) · [EvoX neuroevolution](src/evox/problems/neuroevolution)
+[EvoX Physics](https://github.com/EMI-Group/evox-physics) · [EvoX Physics documentation](https://physics.evox.group/) · [EvoRL](https://github.com/EMI-Group/evorl) · [EvoX neuroevolution](src/evox/problems/neuroevolution)
 
 ### Experiment tools
 

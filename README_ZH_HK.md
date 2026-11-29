@@ -104,9 +104,11 @@
 
 ### 實體 AI
 
-**讓行為演化。** 繼承控制策略，並調整其參數。
+**讓行為演化。** 在平行模擬環境中評估候選控制策略，保留表現良好的行為，並透過演化搜尋持續改進。
 
-[EvoRL](https://github.com/EMI-Group/evorl) · 演化式強化學習
+[EvoX Physics](https://github.com/EMI-Group/evox-physics) · 物理模擬，以及基於 EvoX Compiler 的神經演化與策略學習
+
+[EvoRL](https://github.com/EMI-Group/evorl) · 基於 JAX 的演化式強化學習
 
 <p align="center">
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/source/_static/readme-physical.png"><img src="docs/source/_static/readme-physical.gif" width="560" alt="在相同機械人與路線上比較控制策略，保留並複製穩定的策略，再於每個變體中調整一個控制參數。"></picture>
@@ -217,6 +219,8 @@ print("Pareto-front fitness shape:", monitor.get_pf_fitness().shape)
 
 接著可參考[教學](https://evox.readthedocs.io/en/latest/tutorial/index.html)、[神經演化範例](docs/source/examples/brax.ipynb)或[超參數優化](docs/source/examples/hpo.ipynb)。
 
+如需在模擬物理世界中學習控制策略，可參考 [EvoX Physics 快速入門](https://github.com/EMI-Group/evox-physics/blob/main/docs/quickstart.md)。EvoX Physics 是獨立的生態系統專案，具有自己的 API 和安裝要求。
+
 ## 程式庫、基準測試與工具
 
 算法程式庫提出候選解，基準測試與模擬環境提供評估回饋。工作流程組織迭代過程，張量化與編譯器工具則支援大規模執行。這些組件共同構成探索與驗證的基礎設施：
@@ -235,9 +239,9 @@ print("Pareto-front fitness shape:", monitor.get_pf_fitness().shape)
 
 ### 學習與模擬
 
-演化式強化學習、批次策略評估，以及與 Brax、MuJoCo Playground 等環境的整合。
+EvoX Physics 將物理模擬、批次策略評估與統一的訓練、檢查點儲存、評估和重播流程連接起來。EvoRL 與 EvoX 神經演化提供其他學習流程，以及與 Brax、MuJoCo Playground 等環境的整合。
 
-[EvoRL](https://github.com/EMI-Group/evorl) · [EvoX 神經演化](src/evox/problems/neuroevolution)
+[EvoX Physics](https://github.com/EMI-Group/evox-physics) · [EvoX Physics 文件](https://physics.evox.group/) · [EvoRL](https://github.com/EMI-Group/evorl) · [EvoX 神經演化](src/evox/problems/neuroevolution)
 
 ### 實驗工具
 
