@@ -65,7 +65,7 @@
 ### EvoX 2.0 alpha · Experimental
 
 - **Branch:** [`evoxc-exp`](https://github.com/EMI-Group/evox/tree/evoxc-exp)
-- **Foundation:** **[EvoX Compiler (`evoxc`)](https://github.com/EMI-Group/evoxc)**
+- **Foundation:** **[EvoX Compiler (`evoxc`)](https://github.com/EMI-Group/evox-compiler)**
 - **Python import:** `import evox_etl`
 - **Python version:** 3.11+
 - **Start here for:** Exploring the new functional API and compiler backends
@@ -126,7 +126,7 @@ Evolution takes different forms across the EvoX ecosystem. Model weights, contro
 
 [Open full animation](docs/source/_static/readme-science.gif) · [Static diagram](docs/source/_static/readme-science.png)
 
-Explore the [full ecosystem](https://www.evox.group/libs), or follow the experimental compiler work in [EvoX Compiler](https://github.com/EMI-Group/evoxc).
+Explore the [full ecosystem](https://www.evox.group/libs), or follow the experimental compiler work in [EvoX Compiler](https://github.com/EMI-Group/evox-compiler).
 
 ## Get started
 
@@ -249,7 +249,7 @@ Compose experiments, track convergence and Pareto fronts, compare results, and t
 
 Compiler backends for the experimental EvoX line; automatic tensorization of MATLAB multi-objective optimization code into PyTorch/EvoX implementations.
 
-[EvoX Compiler](https://github.com/EMI-Group/evoxc) · [EvoCoCo](https://github.com/EMI-Group/evococo)
+[EvoX Compiler](https://github.com/EMI-Group/evox-compiler) · [EvoCoCo](https://github.com/EMI-Group/evococo)
 
 For neural and simulation integrations in EvoX 1.x:
 

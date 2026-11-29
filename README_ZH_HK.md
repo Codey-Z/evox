@@ -65,7 +65,7 @@
 ### EvoX 2.0 alpha · 實驗版
 
 - **分支：** [`evoxc-exp`](https://github.com/EMI-Group/evox/tree/evoxc-exp)
-- **運算基礎：** **[EvoX Compiler (`evoxc`)](https://github.com/EMI-Group/evoxc)**
+- **運算基礎：** **[EvoX Compiler (`evoxc`)](https://github.com/EMI-Group/evox-compiler)**
 - **Python 匯入：** `import evox_etl`
 - **Python 版本：** 3.11+
 - **適用情境：** 探索新的函數式 API 與編譯器後端
@@ -126,7 +126,7 @@
 
 [開啟完整動畫](docs/source/_static/readme-science.gif) · [靜態圖](docs/source/_static/readme-science.png)
 
-探索[完整生態系統](https://www.evox.group/libs)，或關注 [EvoX Compiler](https://github.com/EMI-Group/evoxc) 的實驗性編譯器開發。
+探索[完整生態系統](https://www.evox.group/libs)，或關注 [EvoX Compiler](https://github.com/EMI-Group/evox-compiler) 的實驗性編譯器開發。
 
 ## 快速入門
 
@@ -249,7 +249,7 @@ print("Pareto-front fitness shape:", monitor.get_pf_fitness().shape)
 
 提供 EvoX 實驗版的編譯器後端；將 MATLAB 多目標優化程式碼自動張量化，轉為 PyTorch/EvoX 實作。
 
-[EvoX Compiler](https://github.com/EMI-Group/evoxc) · [EvoCoCo](https://github.com/EMI-Group/evococo)
+[EvoX Compiler](https://github.com/EMI-Group/evox-compiler) · [EvoCoCo](https://github.com/EMI-Group/evococo)
 
 若要在 EvoX 1.x 中使用神經網絡與模擬環境整合功能：
 

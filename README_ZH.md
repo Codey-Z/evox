@@ -65,7 +65,7 @@
 ### EvoX 2.0 alpha · 实验版
 
 - **分支:** [`evoxc-exp`](https://github.com/EMI-Group/evox/tree/evoxc-exp)
-- **计算基础:** **[EvoX Compiler（`evoxc`）](https://github.com/EMI-Group/evoxc)**
+- **计算基础:** **[EvoX Compiler（`evoxc`）](https://github.com/EMI-Group/evox-compiler)**
 - **Python 导入:** `import evox_etl`
 - **Python 版本:** 3.11+
 - **适合用途:** 探索新的函数式 API 与编译后端
@@ -126,7 +126,7 @@
 
 [查看完整动画](docs/source/_static/readme-science-zh.gif) · [静态图](docs/source/_static/readme-science-zh.png)
 
-浏览[完整生态](https://www.evox.group/zh-cn/libs)，或了解实验版使用的 [EvoX Compiler](https://github.com/EMI-Group/evoxc)。
+浏览[完整生态](https://www.evox.group/zh-cn/libs)，或了解实验版使用的 [EvoX Compiler](https://github.com/EMI-Group/evox-compiler)。
 
 ## 快速开始
 
@@ -249,7 +249,7 @@ print("Pareto-front fitness shape:", monitor.get_pf_fitness().shape)
 
 实验版 EvoX 的编译后端；将 MATLAB 多目标优化代码自动张量化为 PyTorch/EvoX 实现。
 
-[EvoX Compiler](https://github.com/EMI-Group/evoxc) · [EvoCoCo](https://github.com/EMI-Group/evococo)
+[EvoX Compiler](https://github.com/EMI-Group/evox-compiler) · [EvoCoCo](https://github.com/EMI-Group/evococo)
 
 如需使用 EvoX 1.x 的神经演化与仿真集成：
 
